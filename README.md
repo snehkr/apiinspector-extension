@@ -1,85 +1,87 @@
 <div align="center">
-  <img src="src/assets/logo.png" width="128" alt="APIInspector Logo">
-  <h1>🚀 APIInspector</h1>
-  <p><strong>The Ultimate, High-Performance Developer Tool for Network Analysis</strong></p>
+  <img src="src/assets/logo.png" width="112" alt="APIInspector Logo">
+  <h1>APIInspector v2.0</h1>
+  <p><strong>Advanced Chrome DevTools Platform for API Debugging, Traffic Analysis & Security Auditing</strong></p>
 </div>
 
 ---
 
-**APIInspector** is a hyper-optimized Chrome DevTools extension built for power users. It completely replaces the default Chrome Network tab, offering a significantly more powerful, beautiful, and feature-rich interface to monitor, debug, and analyze network requests.
-
-Built entirely with React, Vite, TailwindCSS, and Zustand.
+**APIInspector** turns Chrome DevTools into a high-speed, full-featured API debugging studio with live virtualized inspection, an interactive request composer, structural JSON diffing, live MV3 network rules, automated security/performance audits, GraphQL/JWT analyzers, schema generation, and multi-provider AI debugging.
 
 ---
 
-## ✨ Features
+## Features
 
-### ⚡ Blazing Fast Performance
-- **Virtualized DOM Rendering**: Powered by `@tanstack/react-virtual`. Seamlessly scroll through **10,000+ network requests** simultaneously without your browser breaking a sweat.
-- **Memory Cap**: Hard-capped request store prevents background memory leaks on analytics-heavy websites.
+### Live Traffic Inspector
 
-### 🧠 Google Gemini AI Insights
-- **Built-in AI Assistant**: Confused by a massive JSON response or a weird 500 Server Error? Click the **✨ AI Insights** tab.
-- APIInspector uses the Google Gemini API to instantly read the request and response, explaining exactly what the API does, why an error occurred, and how you can fix it.
+- **Virtualized High-Throughput Table**: Powered by `@tanstack/react-virtual` with configurable ring buffer (1,000 to 20,000 requests), comfortable/compact density toggle, and O(1) indexed response body updates.
+- **Recording Controls & Preserve Log**: Pause/resume capture (`Ctrl/Cmd+E`), preserve logs across page navigations, pin critical requests so clearing preserves them, and jump around with keyboard shortcuts (`J`/`K`, `↑`/`↓`, `/`, `Ctrl/Cmd+K`).
+- **Power Filtering & Sorting**: Text, **Regex**, and **Invert (`!`)** filters, multi-method pills, status buckets (`2xx`, `3xx`, `4xx`, `5xx`, `Errors`, `Failed`), resource type, host/domain, and smart chips (**GraphQL**, **JWT**, **Slow**, **Pinned**, **Replayed**).
+- **Mini Waterfall & Column Sorting**: Inline timeline offset bars per row, duplicate (N+1) detection badges, cache indicators, and click-to-sort columns.
+- **Right-Click Context Menu**: Replay, Save to Collection, Compare/Diff, Pin, Copy URL/cURL/Fetch, Block Domain, or Delete.
 
-### 🔍 Advanced Analyzers
-- **GraphQL Parser**: Automatically detects GraphQL requests. Parses deeply nested queries, variables, and mutations into beautifully highlighted syntax.
-- **JWT Decoder**: Automatically intercepts `Authorization: Bearer` headers. Extracts your JWT tokens, decodes the base64 payload, and shows you the exact claims (exp, sub, iat) without having to copy-paste into jwt.io.
+### Deep Request & Response Inspector (12 Tabs)
 
-### 🛠️ Power User Tools
-- **Advanced Filtering**: Filter your traffic stream by text, HTTP Method (`GET`, `POST`, `PUT`, `DELETE`), or Status Code (isolate failing `4xx/5xx` errors instantly).
-- **Code Snippet Generator**: Found a request you want to test in code? Export it instantly as **cURL**, **Native Fetch API**, or **Axios**.
-- **HAR Session Export**: Download your entire filtered network session as a `.har` (HTTP Archive) file. Drag and drop it straight into Postman, Insomnia, or share it with your backend team.
-- **Replay Requests**: Re-fire any recorded network request directly from the UI with a single click.
+- **Overview**: Protocol, server IP, initiator, timings summary, audit score, and persistent developer notes.
+- **Headers, Params & Cookies**: Searchable tables with one-click copy and automatic **sensitive value masking** (toggle reveal per row or all).
+- **Dual-Mode Body Viewer**: Interactive collapsible **JSON Tree** (with live search, copy path, copy value, expand/collapse all), formatted syntax-highlighted **Pretty/Raw** view (with match counter & word wrap), and sandboxed **HTML / Image Preview**.
+- **Timing Waterfall**: Visual Gantt breakdown of Queueing, Stalled, DNS, Connect, TLS/SSL, Send, TTFB, and Download phases with health scoring.
+- **GraphQL Analyzer**: Detects POST JSON, batched arrays, and GET query operations; parses operation type/name, variables, and GraphQL `errors` even on HTTP 200 responses.
+- **RFC Base64URL JWT Decoder**: Extracts tokens from headers, cookies, query strings, and response bodies with full Base64URL + UTF-8 decoding, expiration countdowns, `nbf`/`iat`, and security warnings.
+- **Security & Performance Audit**: Automated local checks for HTTP vs HTTPS, URL secrets, CORS misconfigurations, HSTS/CSP/XCTO headers, version disclosure, cookie flags, leaked API keys/tokens, high TTFB, missing compression, oversized payloads, and missing cache headers.
+- **Schema & Type Generator**: Instant **TypeScript interfaces**, **Zod schemas**, and **JSON Schema (Draft 2020-12)** generated directly from JSON responses.
+- **AI Insights**: Per-request cached analysis history with **Google Gemini** (`x-goog-api-key` header), **OpenAI**, and **Custom OpenAI-Compatible** endpoints (Ollama, Groq, OpenRouter, etc.), quick prompt presets (Explain, Debug, Security, Perf, TS Types), custom questions, abort support, and automatic secret redaction.
 
-### 🎨 Gorgeous Modern UI
-- **TailwindCSS Architecture**: A stunning, modern dark-mode interface.
-- **Resizable Panels**: Perfect 40/60 split allowing you to browse requests and analyze deeply nested JSON responses side-by-side.
-- **Tabbed Inspector**: Cleanly separates Headers, Query Params, Payload, Response Body, Cookies, and Timings.
+### Request Composer, Diffing, Collections & Rules
 
----
+- **Edit & Replay Composer**: Modify method, URL, headers, body (with JSON formatter), credentials, and timeout; inspect live response headers/body and automatically log replayed requests.
+- **Side-by-Side Diff Viewer**: Deep structural JSON diff (added, removed, changed, type-changed), header/param diff, and latency/size deltas with one-click swap.
+- **Collections & Session Snapshots**: IndexedDB-backed (Dexie) bookmarking, custom collections, annotations, and full session snapshots you can restore or export as HAR anytime.
+- **Network Rules & Overrides**: Real MV3 `chrome.declarativeNetRequest` rules to block URLs, inject/override/remove request headers, or override response headers (including quick CORS/analytics presets).
+- **Traffic Analytics Dashboard**: KPIs (Total, Error Rate, Avg & P95 Latency, Payload Size, Audit Findings), status/method distribution bars, slowest endpoints, duplicate detector, and domain breakdown table.
 
-## 🚀 Installation & Setup
+### Exports & Imports
 
-1. **Clone the Repository**
-   ```bash
-   git clone https://github.com/SnehKr/apiinspector-extension.git
-   cd apiinspector-extension
-   ```
+- **Code Snippets**: cURL (Bash & PowerShell), HTTPie, Fetch API (JS/TS), Axios, Python `requests`, Go `net/http`, and Markdown Report.
+- **HAR 1.2 Export & Drag-and-Drop Import**: Spec-compliant export (with optional secret redaction) plus drag-and-drop `.har` file import directly onto the workspace.
 
-2. **Install Dependencies**
-   ```bash
-   npm install
-   ```
+### Themes & Customization
 
-3. **Build the Extension**
-   ```bash
-   npm run build
-   ```
-
-4. **Load into Chrome**
-   - Open Chrome and navigate to `chrome://extensions/`
-   - Enable **"Developer mode"** in the top right corner.
-   - Click **"Load unpacked"** and select the generated `dist/` folder inside the project.
-
-5. **Configure AI (Optional)**
-   - Click the APIInspector icon in your Chrome extensions bar to open the popup.
-   - Click the **Settings (⚙️)** button.
-   - Paste in your Google Gemini API Key.
-   - Now you can use the AI Insights tab inside DevTools!
+- 4 crafted themes (**Midnight**, **Obsidian**, **Graphite**, **Daylight**) plus **System**, live theme toggle, density toggle, connection tester, JSON backup export, and local-first settings storage (`chrome.storage.local` with automatic legacy migration).
 
 ---
 
-## 💻 Tech Stack
-- **Framework**: React 18
-- **Bundler**: Vite (with CRXJS Vite Plugin)
-- **Styling**: TailwindCSS & Lucide React
-- **State Management**: Zustand
-- **Performance**: Tanstack Virtual
-- **Syntax Highlighting**: React Syntax Highlighter
+## Installation & Development
+
+```bash
+npm install
+npm run build
+```
+
+1. Open `chrome://extensions/`
+2. Enable **Developer mode**
+3. Click **Load unpacked** and select `dist/`
+
+To preview the UI locally in a browser with sample traffic support:
+
+```bash
+npm run dev
+```
 
 ---
 
-<div align="center">
-  <i>Built with ❤️ for Developers</i>
-</div>
+## Tech Stack
+
+- **UI**: React 19, TypeScript 6, Tailwind CSS v4, Lucide React
+- **State & Storage**: Zustand 5, Dexie 4 (IndexedDB), `chrome.storage.local`
+- **Performance**: TanStack Virtual, `react-resizable-panels`
+- **Bundling**: Vite 8, CRXJS Vite Plugin (Manifest V3)
+- **Rendering**: `react-syntax-highlighter`, `react-markdown` + `remark-gfm`
+
+---
+
+## Author & License
+
+- **Author**: [Sneh Kr](https://github.com/snehkr)
+- **Repository**: [github.com/snehkr/apiinspector-extension](https://github.com/snehkr/apiinspector-extension)
+- **License**: GPL-3.0
